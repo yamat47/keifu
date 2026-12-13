@@ -2,3 +2,12 @@ allowBuilds:
   esbuild: true
   unrs-resolver: true
   workerd: true
+
+# 公開から7日（分で書く）経っていない版は、推移的な依存も含めて解決しない。
+# Strict にするのは、既定だと若い版しか合わないときにそれを取り、
+# minimumReleaseAgeExclude に勝手に書き足して通してしまうため
+minimumReleaseAge: 10080
+minimumReleaseAgeStrict: true
+# 作者自身が公開するパッケージは待たない
+minimumReleaseAgeExclude:
+  - '@yamat47/*'

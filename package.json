@@ -14,13 +14,6 @@
     "cf-typegen": "wrangler types",
     "typecheck": "tsc --noEmit"
   },
-  "devEngines": {
-    "packageManager": {
-      "name": "pnpm",
-      "version": "^11.17.0",
-      "onFail": "download"
-    }
-  },
   "type": "module",
   "devDependencies": {
     "@cloudflare/vite-plugin": "^1.47.0",
@@ -47,5 +40,6 @@
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "zod": "^4.4.3"
-  }
+  },
+  "packageManager": "pnpm@12.27.0"
 }
