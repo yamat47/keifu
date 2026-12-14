@@ -14,6 +14,6 @@ minimumReleaseAgeExclude:
 
 # @storybook/react-vite 10 が持ち込む @joshwooding/vite-plugin-react-docgen-typescript 0.7 は
 # glob 13 を求めるが、glob 13 にはすべて公開済みの脆弱性があり、修正は 14.0.6 から。
-# Storybook がこのプラグインを持ち込まなくなったら（Storybook 11 で任意の peer になる）消す
+# Storybook 11（公開済み）ではこのプラグインが任意の peer になるので、11 に上げたら消す
 overrides:
   glob: ^14.0.6
