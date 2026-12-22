@@ -49,7 +49,7 @@ git diff main...HEAD --stat
 2. `docs/adr/NNNN-english-slug.md` を作る。スラッグは英語のケバブケース
 3. 下のテンプレートを埋める
 4. `docs/adr/README.md` の一覧表に行を追加する
-5. `/commit` でコミットする。**実装とは別のコミットにする**
+5. `create-pr` スキルの [commit-grouping.md](../create-pr/references/commit-grouping.md) に従ってコミットする。**実装とは別のコミットにする**
 
 ## テンプレート
 
