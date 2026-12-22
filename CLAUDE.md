@@ -85,8 +85,6 @@ Red → Green → Refactor → test/lint/typecheck → /simplify → 動作確�
 
 ## コマンド
 
-Phase 0 が完了するまで、以下のスクリプトは存在しない。
-
 ```bash
 pnpm dev                                             # Vite + workerd + D1(ローカル) + HMR
 pnpm test                                            # Vitest
