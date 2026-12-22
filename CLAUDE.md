@@ -25,24 +25,26 @@ Cloudflare Workers + Static Assets + D1 で運用するが、
 ## スキル
 
 **全て引数なしで動く。** 何をすべきかはリポジトリの状態から決まる。
+`/implement`・`/adr`・`/ship` だけがこのリポジトリのもの。それ以外は `/simplify` を除き
+[yamat47/github-toolkit](https://github.com/yamat47/github-toolkit) から入れたもので、ここでは編集しない。
+更新は `.github/workflows/update-skills.yml` が毎月 PR にする。
 
 | コマンド | 引数なしのときの挙動 |
 |---|---|
 | `/implement` | ブランチ・未コミットの変更・テストの赤緑・`docs/plan.md` から現在地を割り出して再開する |
 | `/simplify` | 現在の差分を見直す |
-| `/commit` | 未コミットの変更を意味のある単位に分割し、Why を書いてコミットする |
-| `/pr` | 作業ブランチの全コミットからプルリクエストを作る |
+| `/create-pr` | 見直しとチェックを通し、変更を意味のある単位でコミットして、ドラフトの PR を作る。コミットだけを頼むこともできる |
 | `/adr` | 直近の変更から記録すべき判断の候補を挙げる |
 | `/ship` | 上記を順に呼び、CI が緑ならマージして main を最新にする。1回で1タスク |
 
 実装からコミットまでの流れは決まっている。**順番を飛ばさない。**
 
 ```
-Red → Green → Refactor → test/lint/typecheck → /simplify → 動作確認 → /commit
+Red → Green → Refactor → test/lint/typecheck → /simplify → 動作確認 → コミット
 ```
 
 マージまで一気に進めるなら `/ship`。上の流れを飛ばすためのものではなく、
-その先の `/pr` → CI 待ち → マージ → ローカル整理 を続けて回すためのもの。
+その先の `/create-pr` → CI 待ち → マージ → ローカル整理 を続けて回すためのもの。
 
 ### コンテキストを消してから再開する前提で書く
 
@@ -67,7 +69,8 @@ Red → Green → Refactor → test/lint/typecheck → /simplify → 動作確�
   `/simplify` を通し、反映したものだけを積む。「後で綺麗にする」は来ない
 - **動かしていないものを「できた」と言わない。** テストが緑なのと動くのは別。
   コミット前に手で動かし、確認した内容を PR に書く。見た目はその場で目で見て確かめる
-- **コミットログには Why を書く。** What と How は diff にある → `/commit`
+- **コミットログには Why を書く。** What と How は diff にある。
+  Conventional Commits の prefix（`feat:` など）は付けない
 - **コードコメントには Why not を書く。** コードを読めば分かることは書かない
   → [.claude/rules/code-comments.md](.claude/rules/code-comments.md)
 - **層の境界を守る。** lint が層境界で落ちたら設計が間違っているシグナル。
@@ -84,8 +87,6 @@ Red → Green → Refactor → test/lint/typecheck → /simplify → 動作確�
 英語に訳すと意味が失われるため。
 
 ## コマンド
-
-Phase 0 が完了するまで、以下のスクリプトは存在しない。
 
 ```bash
 pnpm dev                                             # Vite + workerd + D1(ローカル) + HMR
