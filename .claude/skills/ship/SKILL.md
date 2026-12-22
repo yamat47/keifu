@@ -1,6 +1,6 @@
 ---
 name: ship
-description: 実装からマージまでを一気に進める。/implement で作り、/commit で積み、/pr で出し、CI が緑ならマージして main を最新にする。「一気にやって」「マージまでやって」「出荷して」と言われたときに使う。
+description: 実装からマージまでを一気に進める。/implement で作って積み、/create-pr で出し、CI が緑ならマージして main を最新にする。「一気にやって」「マージまでやって」「出荷して」と言われたときに使う。
 argument-hint: [対象タスク。省略時は docs/plan.md の現在地から決める]
 disable-model-invocation: true
 allowed-tools: Bash(pnpm:*), Bash(git status:*), Bash(git diff:*), Bash(git log:*), Bash(git branch:*), Bash(git switch:*), Bash(git fetch:*), Bash(git pull:*), Bash(gh pr:*), Bash(gh run:*)
@@ -17,7 +17,7 @@ allowed-tools: Bash(pnpm:*), Bash(git status:*), Bash(git diff:*), Bash(git log:
 CI の待ち方、マージの仕方、その後のローカルの整え方、そしてどこで止まるか。
 
 ```
-/implement → /commit → /pr → CI 待ち → マージ → ローカル整理
+/implement → /create-pr → CI 待ち → マージ → ローカル整理
 ```
 
 **1回の起動で `docs/plan.md` のタスク1つ分。** 複数タスクを進めたいなら繰り返し呼ぶ。
@@ -40,14 +40,15 @@ gh pr list --state open
 
 ## 1〜3. 実装・コミット・PR
 
-`/implement` → `/commit` → `/pr` をそのまま呼ぶ。`/implement` は user だけが起動できる設定
+`/implement` → `/create-pr` をそのまま呼ぶ。コミットは `/implement` の手順7で済む。
+`/implement` は user だけが起動できる設定
 （`disable-model-invocation`）なので、`.claude/skills/implement/SKILL.md` を読んでその手順に従う。
 引数は渡さない
 （このスキルに引数が渡されていれば `/implement` にだけ渡す）。
 
 `/implement` は内部で `/simplify` と動作確認まで含んでいる。飛ばさない。
-`/implement` の手順8と `/pr` にある user への確認は、手順0の承認が兼ねる。
-`/pr` が控えた動作確認の結果は、そのまま PR 本文に載る。
+`/implement` の手順8にある user への確認は、手順0の承認が兼ねる。
+`/implement` で控えた動作確認の結果を PR 本文に載せる。
 
 ## 4. CI を待つ
 
@@ -95,7 +96,10 @@ gh pr checks --json name,bucket
 
 ## 5. マージする
 
+`/create-pr` が作るのはドラフトなので、先にレビュー可能な状態に切り替える。
+
 ```bash
+gh pr ready
 gh pr merge --merge --delete-branch
 ```
 
