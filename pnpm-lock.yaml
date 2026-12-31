@@ -183,6 +183,7 @@ settings:
 
 overrides:
   glob: ^14.0.6
+  ws@8.23.1: ^8.23.4
 
 importers:
 
@@ -2888,8 +2889,8 @@ packages:
       '@cloudflare/workers-types':
         optional: true
 
-  ws@8.23.1:
-    resolution: {integrity: sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==}
+  ws@8.23.4:
+    resolution: {integrity: sha512-fCvBW950sCPQdxt9hnxMvBNfEuoVX+yoX47AfFV1lrNkH2UVa51ek9M44MbNYqJ8yL6akB3JNdzSYGjeDv3DMw==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -3059,7 +3060,7 @@ snapshots:
       unenv: 2.0.0-rc.24
       vite: 8.1.7(@types/node@26.1.1)(esbuild@0.28.2)
       wrangler: 4.171.1(@types/node@26.1.1)(vitest@4.1.12(@types/node@26.1.1)(vite@8.1.7(@types/node@26.1.1)(esbuild@0.28.2)))
-      ws: 8.23.1
+      ws: 8.23.4
     transitivePeerDependencies:
       - '@types/node'
       - bufferutil
@@ -4751,7 +4752,7 @@ snapshots:
       sharp: 0.35.5(@types/node@26.1.1)
       undici: 7.30.2
       workerd: 1.20261201.1
-      ws: 8.23.1
+      ws: 8.23.4
       youch: 4.1.0-beta.10
     transitivePeerDependencies:
       - '@types/node'
@@ -4764,7 +4765,7 @@ snapshots:
       sharp: 0.35.5(@types/node@26.1.1)
       undici: 7.30.2
       workerd: 1.20261203.1
-      ws: 8.23.1
+      ws: 8.23.4
       youch: 4.1.0-beta.10
     transitivePeerDependencies:
       - '@types/node'
@@ -5060,7 +5061,7 @@ snapshots:
       recast: 0.23.12
       semver: 7.8.6
       use-sync-external-store: 1.6.0(react@19.2.8)
-      ws: 8.23.1
+      ws: 8.23.4
     optionalDependencies:
       '@types/react': 19.2.17
     transitivePeerDependencies:
@@ -5308,7 +5309,7 @@ snapshots:
       - utf-8-validate
       - vitest
 
-  ws@8.23.1: {}
+  ws@8.23.4: {}
 
   wsl-utils@0.1.0:
     dependencies:
